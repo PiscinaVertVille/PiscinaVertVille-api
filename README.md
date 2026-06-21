@@ -84,3 +84,10 @@ atualiza o campo `statusPagamento` para `"pago"`.
 - O CORS de `criar-checkout.js` está restrito ao domínio do GitHub Pages
   (`https://piscinavertville.github.io`) — outros sites não conseguem chamar essa
   function diretamente do navegador.
+- **O webhook valida a confirmação antes de aceitar.** Como o webhook em si não tem
+  assinatura/autenticação (qualquer um que descobrisse a URL poderia, em teoria, tentar
+  enviar uma confirmação falsa), `webhook-infinitepay.js` SEMPRE chama de volta o
+  endpoint oficial `payment_check` da InfinitePay para confirmar que o pagamento é real
+  antes de marcar qualquer agendamento como pago. Além disso, valida que o valor pago é
+  igual ou maior que o valor esperado do agendamento, rejeitando confirmações com valor
+  divergente.
