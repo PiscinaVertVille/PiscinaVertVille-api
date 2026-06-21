@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/criar-checkout.js": {
+      "maxDuration": 10
+    },
+    "api/webhook-infinitepay.js": {
+      "maxDuration": 10
+    }
+  }
+}
